@@ -37,7 +37,7 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   pointer-events: none; z-index: 0; opacity: 0.5;
 }
-.app { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 0 0 110px; }
+.app { position: relative; z-index: 1; max-width: 430px; margin: 0 auto; padding: 0 0 110px; min-width: 0; overflow-x: hidden; }
 
 /* HEADER */
 .header { padding: 52px 20px 16px; position: relative; }
@@ -212,11 +212,11 @@ body::before {
 .cat-pill:hover:not(.active) { border-color: var(--accent); color: var(--text); }
 
 /* TXN LIST */
-.txn-list { padding: 0 20px; display: flex; flex-direction: column; gap: 8px; }
+.txn-list { padding: 0 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .txn-item {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
-  padding: 13px 14px; display: flex; align-items: center; gap: 12px;
-  transition: all 0.15s; animation: slideUp 0.3s ease both;
+  padding: 13px 14px; display: flex; align-items: center; gap: 10px;
+  transition: all 0.15s; animation: slideUp 0.3s ease both; min-width: 0; overflow: hidden;
 }
 .txn-item:hover { border-color: rgba(124,110,250,0.3); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
 .txn-item.is-adj { border-color: rgba(250,216,78,0.2); }
@@ -238,14 +238,14 @@ body::before {
 .delete-btn:hover { color: var(--red); background: rgba(250,78,110,0.1); }
 
 /* CAT BREAKDOWN */
-.cat-breakdown { padding: 0 20px; display: flex; flex-direction: column; gap: 8px; }
-.cat-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; animation: slideUp 0.3s ease both; }
-.cat-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.cat-row-left { display: flex; align-items: center; gap: 10px; }
-.cat-emoji { font-size: 18px; }
-.cat-name { font-size: 14px; font-weight: 500; }
+.cat-breakdown { padding: 0 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.cat-row { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px 16px; animation: slideUp 0.3s ease both; min-width: 0; overflow: hidden; }
+.cat-row-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+.cat-row-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.cat-emoji { font-size: 18px; flex-shrink: 0; }
+.cat-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cat-count { font-size: 11px; color: var(--muted); }
-.cat-amounts { text-align: right; }
+.cat-amounts { text-align: right; flex-shrink: 0; }
 .cat-spent { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
 .cat-budget-lbl { font-size: 11px; color: var(--muted); margin-top: 1px; }
 .cat-bar { background: rgba(255,255,255,0.06); border-radius: 999px; height: 3px; overflow: hidden; }
@@ -281,7 +281,8 @@ body::before {
   width: 100%; max-width: 430px; background: var(--surface);
   border-radius: 28px 28px 0 0; padding: 10px 20px 44px; z-index: 201;
   transition: transform 0.4s cubic-bezier(0.34, 1.1, 0.64, 1);
-  border-top: 1px solid var(--border); max-height: 92vh; overflow-y: auto;
+  border-top: 1px solid var(--border); max-height: 92vh; overflow-y: auto; overflow-x: hidden;
+  box-sizing: border-box;
 }
 .sheet.open { transform: translateX(-50%) translateY(0); }
 .sheet-handle { width: 36px; height: 4px; background: var(--border); border-radius: 999px; margin: 0 auto 18px; }
@@ -298,13 +299,14 @@ body::before {
 }
 .form-input:focus { border-color: var(--accent); }
 .form-input::placeholder { color: var(--muted); }
-.cat-select-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.cat-select-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; min-width: 0; }
 .cat-opt {
   background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
-  padding: 9px 4px; text-align: center; cursor: pointer; transition: all 0.15s;
-  font-size: 20px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 9px 2px; text-align: center; cursor: pointer; transition: all 0.15s;
+  font-size: 18px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  min-width: 0; overflow: hidden;
 }
-.cat-opt span { font-size: 10px; color: var(--muted); font-family: 'DM Sans', sans-serif; }
+.cat-opt span { font-size: 9px; color: var(--muted); font-family: 'DM Sans', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: center; }
 .cat-opt.selected { background: rgba(124,110,250,0.15); border-color: var(--accent); }
 .cat-opt:hover:not(.selected) { border-color: var(--muted2); }
 
@@ -564,7 +566,12 @@ const daysInMonth  = (d = now()) => new Date(d.getFullYear(), d.getMonth()+1, 0)
 const dayOfMonth   = (d = now()) => d.getDate();
 const daysLeft     = (d = now()) => daysInMonth(d) - dayOfMonth(d) + 1; // inclusive today
 const daysPassed   = (d = now()) => dayOfMonth(d) - 1;
-const dailyBudget  = () => monthBudget > 0 ? Math.round(monthBudget / daysInMonth()) : 0;
+const sisaBudget   = () => monthBudget - transactions.reduce((a,t) => a+t.spend, 0);
+const dailyBudget  = () => {
+  const left = daysLeft();
+  const sisa = sisaBudget();
+  return (monthBudget > 0 && left > 0) ? Math.round(sisa / left) : 0;
+};
 
 // ── FORMAT
 function fmtNum(n) {
@@ -601,10 +608,13 @@ function updateSetupCard() {
   const left   = daysLeft();
   const passed = daysPassed();
   const daily  = dailyBudget();
+  const sisa   = sisaBudget();
 
   if (monthBudget > 0) {
     document.getElementById('setupVal').textContent = fmtFull(monthBudget);
-    document.getElementById('setupSub').textContent = total + ' hari bulan ini · ' + fmtFull(daily) + '/hari';
+    // sub: tampilkan daily aktual (sisa ÷ sisa hari) bukan budget awal ÷ total hari
+    const dailyLabel = left > 0 ? fmtFull(daily) + '/hari (sisa ' + left + ' hari)' : 'Bulan selesai';
+    document.getElementById('setupSub').textContent = dailyLabel;
     document.getElementById('dailyInfo').style.display = 'grid';
     document.getElementById('dailyBudgetNum').textContent = fmtNum(daily);
     document.getElementById('daysPassedNum').textContent  = passed;
@@ -915,6 +925,7 @@ function clearAll() {
 // ── MAIN RENDER
 function render() {
   buildCatFilter();
+  updateSetupCard();
   updateSummary();
   if (currentTab === 'transactions') renderTransactions();
   else renderCategories();
